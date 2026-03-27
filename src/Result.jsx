@@ -139,9 +139,9 @@ function Result() {
               {showDetails ? 'HIDE RESULTS' : 'VIEW RESULTS'}
             </button>
             {showDetails && (
-              <div style={{ textAlign: 'left', background: 'rgba(0,0,0,0.5)', padding: '15px', borderRadius: '8px', maxHeight: '300px', overflowY: 'auto' }}>
+              <div className="result-details-box" style={{ textAlign: 'left', background: 'rgba(0,0,0,0.5)', borderRadius: '8px', maxHeight: '300px', overflowY: 'auto' }}>
                 {answerDetails.map((detail, idx) => (
-                  <div key={idx} style={{ marginBottom: '15px', borderBottom: '1px solid #444', paddingBottom: '10px' }}>
+                  <div key={idx} className="detail-item" style={{ marginBottom: '15px', borderBottom: '1px solid #444', paddingBottom: '10px' }}>
                     <p style={{ lineHeight: '1.5', marginBottom: '5px' }}><strong>Q{idx + 1}:</strong> {detail.question}</p>
                     <p style={{ color: detail.isCorrect ? '#00ffcc' : '#ff007f', marginBottom: '5px', fontSize: '0.9rem' }}>
                       <strong>YOU:</strong> {detail.userAns}. {detail[detail.userAns] || ''} {detail.isCorrect ? '✅' : '❌'}

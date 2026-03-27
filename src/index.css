@@ -220,6 +220,8 @@ input[type="text"]:focus {
 
   input[type="text"] {
     font-size: 1.2rem;
+    padding: 6px 10px;
+    margin-bottom: 12px;
   }
 
   .boss-img {
@@ -234,5 +236,19 @@ input[type="text"]:focus {
 
   .score-display {
     font-size: 2.2rem;
+  }
+
+  /* 進一步壓縮結算畫面的明細框 */
+  .result-details-box {
+    padding: 8px !important;
+  }
+
+  .detail-item {
+    margin-bottom: 8px !important;
+    padding-bottom: 8px !important;
+  }
+
+  .mb-4 {
+    margin-bottom: 0.5rem;
   }
 }
