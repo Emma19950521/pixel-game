@@ -1,0 +1,238 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=DotGothic16&display=swap');
+
+:root {
+  --bg-color: #0d0d12;
+  --primary-color: #00ffcc;
+  --secondary-color: #ff007f;
+  --text-main: #ffffff;
+  --text-muted: #888888;
+  --panel-bg: rgba(20, 20, 30, 0.85);
+  --border-color: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'DotGothic16', sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  background-image: 
+    linear-gradient(rgba(0, 255, 204, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 255, 204, 0.05) 1px, transparent 1px);
+  background-size: 30px 30px;
+  background-position: center center;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, .pixel-font {
+  font-family: 'DotGothic16', 'Press Start 2P', cursive;
+  line-height: 1.5;
+}
+
+/* 復古掃描線效果 */
+body::after {
+  content: " ";
+  display: block;
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  background: linear-gradient(
+    rgba(18, 16, 16, 0) 50%, 
+    rgba(0, 0, 0, 0.25) 50%
+  );
+  z-index: 2;
+  background-size: 100% 4px;
+  pointer-events: none;
+}
+
+.container {
+  width: 600px;
+  max-width: 95vw;
+  height: 80vh;
+  min-height: 550px;
+  max-height: 750px;
+  background: var(--panel-bg);
+  border: 4px solid var(--border-color);
+  box-shadow: 
+    8px 8px 0px 0px var(--primary-color),
+    -8px -8px 0px 0px var(--secondary-color);
+  padding: 30px;
+  border-radius: 8px;
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  overflow-y: scroll;
+}
+
+/* UI 元件 */
+input[type="text"] {
+  background: transparent;
+  border: 2px solid var(--primary-color);
+  color: var(--text-main);
+  font-family: 'DotGothic16', sans-serif;
+  font-size: 1.5rem;
+  padding: 10px;
+  width: 100%;
+  margin-bottom: 20px;
+  outline: none;
+  transition: all 0.3s;
+}
+
+input[type="text"]:focus {
+  border-color: var(--secondary-color);
+  box-shadow: 0 0 10px var(--secondary-color);
+}
+
+.btn {
+  background: transparent;
+  color: var(--primary-color);
+  font-family: 'Press Start 2P', cursive;
+  font-size: 1rem;
+  border: 2px solid var(--primary-color);
+  padding: 15px 20px;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-transform: uppercase;
+  margin-top: 10px;
+}
+
+.btn:hover:not(:disabled) {
+  background: var(--primary-color);
+  color: var(--bg-color);
+  box-shadow: 0 0 15px var(--primary-color);
+  transform: scale(1.02);
+}
+
+.btn:disabled {
+  border-color: var(--text-muted);
+  color: var(--text-muted);
+  cursor: not-allowed;
+}
+
+.title {
+  text-align: center;
+  margin-bottom: 40px;
+  color: var(--secondary-color);
+  text-shadow: 2px 2px 0px var(--primary-color);
+}
+
+.text-center { text-align: center; }
+.mb-4 { margin-bottom: 1rem; }
+.mt-4 { margin-top: 1rem; }
+.text-primary { color: var(--primary-color); }
+.text-secondary { color: var(--secondary-color); }
+
+/* 選項按鈕 */
+.option-btn {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: rgba(255,255,255,0.05);
+  font-family: 'DotGothic16', sans-serif;
+  font-size: 1.5rem;
+  padding: 15px;
+  border: 2px solid #444;
+  color: var(--text-main);
+  margin-bottom: 15px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.option-btn:hover {
+  border-color: var(--primary-color);
+  background: rgba(0, 255, 204, 0.1);
+  padding-left: 25px; /* micro animation */
+}
+
+/* 關主圖片 */
+.boss-img-container {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 30px;
+}
+
+.boss-img {
+  width: 150px;
+  height: 150px;
+  image-rendering: pixelated; /* 強調像素風格 */
+  filter: drop-shadow(0px 0px 5px var(--secondary-color));
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+/* 分數顯示 */
+.score-display {
+  font-size: 3rem;
+  color: var(--primary-color);
+  text-shadow: 0 0 10px var(--primary-color);
+  margin: 20px 0;
+}
+
+/* Loading */
+.loading-text {
+  font-family: 'Press Start 2P', cursive;
+  color: var(--primary-color);
+  text-align: center;
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* ======== RWD 手機版優化 ======== */
+@media (max-width: 600px) {
+  .container {
+    width: 98%;
+    height: 95vh;
+    padding: 15px;
+    border-width: 2px;
+    box-shadow: 
+      2px 2px 0px 0px var(--primary-color),
+      -2px -2px 0px 0px var(--secondary-color);
+  }
+
+  .title {
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+  }
+
+  h3 {
+    font-size: 1.1rem;
+  }
+
+  input[type="text"] {
+    font-size: 1.2rem;
+  }
+
+  .boss-img {
+    width: 110px;
+    height: 110px;
+  }
+
+  .option-btn {
+    font-size: 1.1rem;
+    padding: 12px;
+  }
+
+  .score-display {
+    font-size: 2.2rem;
+  }
+}
