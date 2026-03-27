@@ -93,3 +93,4 @@
 5. 在 `Build and deployment` 區塊，確認 **Source** 是 `Deploy from a branch`。
 6. 設定 **Branch** 選擇 `gh-pages` 分支 (第一次 push 後 GitHub Action 會自動幫你建立並長出這個分支)，並點擊 **Save**。
 7. 從此刻起，只要你把程式碼 Push 上去，等個大約 1~2 分鐘，你的 `https://<帳號>.github.io/<專案名>/` 就能自動載入最新版本的連線問答遊戲了！
+
