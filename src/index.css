@@ -202,7 +202,7 @@ input[type="text"]:focus {
   .container {
     width: 98%;
     height: 95vh;
-    padding: 15px;
+    padding: 8px 12px;
     border-width: 2px;
     box-shadow: 
       2px 2px 0px 0px var(--primary-color),

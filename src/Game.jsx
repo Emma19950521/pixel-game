@@ -131,7 +131,7 @@ function Game() {
         {['A', 'B', 'C', 'D'].map(opt => (
           currentQ[opt] && (
             <button 
-              key={opt}
+              key={`${currentQ.id}-${opt}`}
               className="option-btn" 
               onClick={() => handleAnswer(opt)}
             >
